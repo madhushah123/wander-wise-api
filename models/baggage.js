@@ -1,7 +1,7 @@
-import { Schema, model } from "mongoose";
-
 // export default module;
 // export { module1, module2 };
+
+import { Schema, model } from "mongoose";
 
 const BaggageSchema = new Schema(
   {
@@ -14,6 +14,11 @@ const BaggageSchema = new Schema(
       type: Boolean,
       default: false,
     },
+    user: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    }
   },
   {
     timestamps: true,

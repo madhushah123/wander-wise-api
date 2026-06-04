@@ -1,9 +1,138 @@
-@baseUrl = http://localhost:5000
+@baseUrl = http://localhost:3000
+@baggageId=6a1e964e00d6b1ef3423c00b
+@userId=6a0ec48256f17472f480d008
+@tripID=6a1d985f5adf0aa425037846
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YTE0MDBmZDYyMzRlNmRkNDliMDcwM2IiLCJpYXQiOjE3ODA1NjQ5OTcsImV4cCI6MTc4MDY1MTM5N30.-01r_-uQ-0UTevpfRWU_aq0Czs9Lf9D8bYRPSgnUvkM
+@invitationToken =
 
 ### Create Baggage Data
 POST {{baseUrl}}/baggages
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
-    "name": "Shoes"
+    "name": "socks"
 }
+
+### Get all baggages
+GET {{baseUrl}}/baggages
+
+### Get a specific baggage
+GET {{baseUrl}}/baggages/{{baggageId}}
+
+### update a specific baggage
+PATCH {{baseUrl}}/baggages/{{baggageId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "T Shirt",
+    "completed": true
+}
+
+### Delete a specific baggage
+DELETE  {{baseUrl}}/baggages/{{baggageId}}
+
+### create a user
+POST {{baseUrl}}/users
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Test User",
+    "email": "user@test.com",
+    "password": "abcdefgh"
+}
+
+### Get all users
+GET {{baseUrl}}/users
+
+### Get specific user
+GET {{baseUrl}}/users/{{userId}}
+
+### update a user
+PATCH {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "email": "user@test2.com"
+}
+
+### Delete specific user
+DELETE {{baseUrl}}/users/{{userId}}
+
+### register a user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test User",
+    "email": "user@test.com",
+    "password": "abcdefgh"
+}
+
+### login 
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "user@test.com",
+    "password": "abcdefgh"
+}
+
+### create a new trip
+POST {{baseUrl}}/trips
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Trip to the moon",
+  "startDate": "2025-12-15",
+  "endDate": "2025-12-16",
+  "budget": {
+    "total": 1000
+  },
+  "destinations": ["Moon", "Mars", "Jupiter"]
+}
+
+### Get all trips
+GET {{baseUrl}}/trips/{{tripId}}
+Authorization: Bearer {{token}}
+
+### Get a trip by id
+GET {{baseUrl}}/trips
+Authorization: Bearer {{token}}
+
+### Update trip
+PATCH {{baseUrl}}/trips/{{tripId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "expenses": [
+    {
+        "name": "taxi",
+        "amount": 600,
+    }
+  ],
+}
+
+### Delete a trip
+DELETE {{baseUrl}}/trips/{{tripId}}
+Authorization: Bearer {{token}}
+
+### send trip invitation
+POST {{baseUrl}}/trips/{{tripId}}/invite
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+     "collaborator@test.com":[
+        "madhushah550@gmail.com"
+     ]
+}
+
+### Accept invite
+GET {{baseUrl}}/trips/{{tripID}}/invite/accept?token={{invitationToken}}
+Authorization: Bearer {{token}}
