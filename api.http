@@ -1,12 +1,13 @@
 @baseUrl = http://localhost:3000
 @baggageId=6a1e964e00d6b1ef3423c00b
 @userId=6a0ec48256f17472f480d008
-@tripID=6a1d985f5adf0aa425037846
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YTE0MDBmZDYyMzRlNmRkNDliMDcwM2IiLCJpYXQiOjE3ODA1NjQ5OTcsImV4cCI6MTc4MDY1MTM5N30.-01r_-uQ-0UTevpfRWU_aq0Czs9Lf9D8bYRPSgnUvkM
-@invitationToken =
+@tripId=6a1d985f5adf0aa425037846
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YTE0MDBmZDYyMzRlNmRkNDliMDcwM2IiLCJpYXQiOjE3ODA2NDk2NjgsImV4cCI6MTc4MDczNjA2OH0.N5gq_tUpWZhyimY-oak_WcPe63Lg6rw50EHGnZbME4Y
+@invitationToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0cmlwSWQiOiI2YTFkOTg1ZjVhZGYwYWE0MjUwMzc4NDYiLCJpYXQiOjE3ODA2NTEyMzMsImV4cCI6MTc4MDY1NDgzM30.Yfib--nc0ZMkQQbJzGhT_xMM6juzcG1jlczjrT7EdvE
+
 
 ### Create Baggage Data
-POST {{baseUrl}}/baggages
+POST {{baseUrl}}/trips/{{tripId}}/baggages
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
@@ -15,13 +16,15 @@ Authorization: Bearer {{token}}
 }
 
 ### Get all baggages
-GET {{baseUrl}}/baggages
+GET {{baseUrl}}/trips/{{tripId}}/baggages
+Authorization: Bearer {{token}}
 
 ### Get a specific baggage
-GET {{baseUrl}}/baggages/{{baggageId}}
+GET {{baseUrl}}/trips/{{tripId}}/baggages/{{baggageId}}
+Authorization: Bearer {{token}}
 
 ### update a specific baggage
-PATCH {{baseUrl}}/baggages/{{baggageId}}
+PATCH {{baseUrl}}/trips/{{tripId}}/baggages/{{baggageId}}
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
@@ -31,7 +34,8 @@ Authorization: Bearer {{token}}
 }
 
 ### Delete a specific baggage
-DELETE  {{baseUrl}}/baggages/{{baggageId}}
+DELETE  {{baseUrl}}/trips/{{tripId}}/baggages/{{baggageId}}
+Authorization: Bearer {{token}}
 
 ### create a user
 POST {{baseUrl}}/users
@@ -46,9 +50,11 @@ Authorization: Bearer {{token}}
 
 ### Get all users
 GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
 
 ### Get specific user
 GET {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{token}}
 
 ### update a user
 PATCH {{baseUrl}}/users/{{userId}}
@@ -61,6 +67,7 @@ Authorization: Bearer {{token}}
 
 ### Delete specific user
 DELETE {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{token}}
 
 ### register a user
 POST {{baseUrl}}/auth/register
@@ -97,11 +104,11 @@ Authorization: Bearer {{token}}
 }
 
 ### Get all trips
-GET {{baseUrl}}/trips/{{tripId}}
+GET {{baseUrl}}/trips
 Authorization: Bearer {{token}}
 
 ### Get a trip by id
-GET {{baseUrl}}/trips
+GET {{baseUrl}}/trips/{{tripId}}
 Authorization: Bearer {{token}}
 
 ### Update trip
@@ -128,11 +135,11 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-     "collaborator@test.com":[
+    "collaboratorEmails":[
         "madhushah550@gmail.com"
-     ]
+    ]
 }
 
 ### Accept invite
-GET {{baseUrl}}/trips/{{tripID}}/invite/accept?token={{invitationToken}}
+GET {{baseUrl}}/trips/{{tripId}}/invite/accept?token={{invitationToken}}
 Authorization: Bearer {{token}}
