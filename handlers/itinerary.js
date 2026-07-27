@@ -34,9 +34,9 @@ ITINERARY_ROUTER.get("/", async (req, res, next) => {
   try {
     const itineraries = await getAll(
       req.params.tripId,
-      req.user.userId
+      req.user,
     );
-    res.json(itineraries);
+    res.json({data: itineraries});
   } catch (error) {
     next(error);
   }
@@ -49,7 +49,7 @@ ITINERARY_ROUTER.get("/:id", async (req, res, next) => {
       req.user,
       req.params.tripId
     );
-    res.json(itinerary);
+    res.json({data: itinerary});
   } catch (error) {
     next(error);
   }

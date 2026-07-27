@@ -1,4 +1,4 @@
-import Itinerary from "../models/itinerary";
+import Itinerary from "../models/itinerary.js";
 import { getOne as getTrip } from "./trip.js";
 import { ValidationError } from "../errors/validation.js";
 import { NotFoundError } from "../errors/not-found.js";
@@ -33,11 +33,11 @@ export const getOne = async (id, userId, tripId) => {
 };
 
 export const update = async (id, userId, tripId, data) => {
-  await getTrip(tripId, userId);
+  const trip = await getTrip(tripId, userId);
 
   if (
-    new Date(itineraryData.date) > new Date(trip.startDate) ||
-    new Date(itineraryData.date) < new Date(trip.endDate)
+    new Date(data.date) < new Date(trip.startDate) ||
+    new Date(data.date) > new Date(trip.endDate)
   ) {
     throw new ValidationError("Itinerary date must be within the trip dates");
   }
